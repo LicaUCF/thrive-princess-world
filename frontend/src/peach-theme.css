@@ -1,0 +1,132 @@
+:root {
+  --peach-bg: #fff5f8;
+  --peach-surface: #ffffff;
+  --peach-blush: #ffe0ec;
+  --peach-rose: #ff85b3;
+  --peach-hot: #e83e8c;
+  --peach-deep: #9c1c58;
+  --peach-gold: #ffd43b;
+  --peach-gold-dark: #d99b00;
+  --peach-sky: #e7f5ff;
+  --peach-grass: #d3f9d8;
+}
+
+body {
+  background: linear-gradient(180deg, #ffe3ee 0%, #fff6fa 45%, #fff0f6 100%);
+  color: #4a1531;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+.peach-navbar {
+  background: linear-gradient(90deg, #ff7eb3 0%, #ff9ec7 50%, #ffb8d6 100%);
+  border-bottom: 4px solid var(--peach-gold);
+  box-shadow: 0 4px 12px rgba(232, 62, 140, 0.2);
+}
+
+.peach-brand {
+  color: #fff !important;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-shadow: 2px 2px 0 #9c1c58;
+}
+
+.peach-card {
+  background: var(--peach-surface);
+  border: 3px solid var(--peach-rose);
+  border-radius: 16px;
+  box-shadow: 0 6px 0 rgba(232, 62, 140, 0.25);
+}
+
+.peach-hero {
+  background: linear-gradient(135deg, #ff85b3 0%, #ffb3d1 60%, #ffe6f0 100%);
+  border: 4px solid var(--peach-gold);
+  border-radius: 20px;
+  color: #4a1531;
+  box-shadow: 0 8px 0 #d63384;
+}
+
+.btn-peach {
+  background-color: var(--peach-hot);
+  border: 2px solid #9c1c58;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #9c1c58;
+}
+
+.btn-peach:hover {
+  background-color: #c92a73;
+  color: #fff;
+}
+
+.btn-gold {
+  background-color: var(--peach-gold);
+  border: 2px solid #9c6b00;
+  color: #4a1531;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #9c6b00;
+}
+
+.btn-gold:hover {
+  background-color: #fcc419;
+  color: #4a1531;
+}
+
+.peach-tabs .nav-link {
+  background-color: #ffe0ec;
+  border: 2px solid var(--peach-rose);
+  color: var(--peach-deep);
+  font-weight: 700;
+  margin-right: 6px;
+  border-radius: 12px 12px 0 0;
+}
+
+.peach-tabs .nav-link.active {
+  background-color: var(--peach-hot);
+  border-color: #9c1c58;
+  color: #fff;
+}
+
+.mario-world-map {
+  background: linear-gradient(180deg, #dff3ff 0%, #ffe8f2 72%, #c3f7c8 72%, #9be8a4 100%);
+  border: 4px solid #9c1c58;
+  border-radius: 16px;
+  padding: 1.25rem;
+  position: relative;
+}
+
+.world-node {
+  border: 3px solid #9c1c58;
+  border-radius: 14px;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.world-node:hover {
+  transform: translateY(-3px);
+}
+
+.world-node.cleared {
+  background: #fff9db;
+  border-color: var(--peach-gold-dark);
+}
+
+.character-pill {
+  border: 3px solid var(--peach-rose);
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.character-pill.selected {
+  background: #fff0f6;
+  border-color: var(--peach-hot);
+  box-shadow: 0 4px 0 var(--peach-hot);
+}
+
+.retro-badge {
+  background: var(--peach-gold);
+  border: 2px solid #9c6b00;
+  color: #4a1531;
+  font-weight: 800;
+}
