@@ -1,18 +1,12 @@
-import {   from "createConfig, http" } from 'wagmi';
-import {foundry, base, arbitrum, optimism, sepolia} from 'wagmi/chains';
-import {injected} from 'wagmi/connectors';
+import { createConfig, http } from 'wagmi';
+import { baseSepolia, sepolia } from 'wagmi/chains';
+import { injected } from 'wagmi/connectors';
 
-
-
-
-export const config= createConfig({
-    chains: [foundry, base, arbitrum, optimism, sepolia],
-    connectors: [injected()],
-    transports: {
-        [foundry.id]: http('http://127.0.0.1:8545'),
-        [base.id]: http(),
-        [arbitrum.id]: http(),
-        [ optimism.id]: http(),
-        [sepolia.id]: http(),
-    }
+export const config = createConfig({
+  chains: [baseSepolia, sepolia],
+  connectors: [injected()],
+  transports: {
+    [baseSepolia.id]: http('https://sepolia.base.org'),
+    [sepolia.id]: http('https://rpc.sepolia.org')
+  }
 });

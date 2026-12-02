@@ -1,0 +1,71 @@
+Thrive Princess World (ThrivePath P2P) — Architecture, Workflow & P1 Updates
+
+1. Project Overview & Architectural Direction
+Thrive Princess World (formerly proposed as ThrivePath) is a decentralized, local-first Web3
+financial literacy web application built by Aline Silva (solo team, handle LicaUCF) using React 19,
+Vite, Bootstrap 5 (peach-theme.css), Dexie.js (IndexedDB), the Web Crypto API, Wagmi/Viem, and
+Solidity/Foundry on Base Sepolia (Chain ID 84532). Following Dr. Jahani's November 10 approval
+of the decentralized architecture, the application replaces the P1 Express/SQLite backend with
+browser-native IndexedDB persistence (Dexie.js) paired with optional on-chain reward verification
+via the deployed smart contract ThrivePathRewardsCOP5818 at
+0xD469fD317066bAdE3ccd4B5e8726169Ae85Bc0e6.
+- GitHub Repository: https://github.com/LicaUCF/thrive-princess-world
+- Live Deployment: https://licaucf.github.io/thrive-princess-world/
+- Final Commit / Release: !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+- Recorded Demonstration Link: https://youtu.be/rbeR91ztDRY
+
+2. Financial Workflow (Browser -> IndexedDB -> Base Sepolia)
+- Browser Actions: A player registers or logs in on WelcomeScreen.jsx (with credentials salted and
+hashed in-browser using Web Crypto SHA-256) and optionally connects a MetaMask wallet on Base
+Sepolia via WalletGate.jsx and wagmi.js. Inside the dashboard (App.jsx), the player explores
+ThriveEDU (ThriveEduScreen.jsx), Rewards (RewardsScreen.jsx), and Certificates
+(CertificatesScreen.jsx), completes lessons (+10 points) and module quizzes (+20 bonus points +
+certificate code), works with fictional budget scenarios (such as $2,500.00 monthly income and
+$1,800.00 expenses), and redeems points for simulated credits.
+- Local IndexedDB Storage (Dexie.js): ThrivePrincessWorldDB (frontend/src/db.js) stores profiles,
+registration_log, maker_internal_log, progress, budgets (storing monetary inputs in integer cents
+alongside display dollars), rewards, and certificates locally in the user's browser.
+- On-Chain vs. Off-Chain Separation: Only explicit wallet-signed calls to ThrivePathRewardsCOP5818
+(0xD469fD317066bAdE3ccd4B5e8726169Ae85Bc0e6)—claimPoints(amount) and category credit redemptions
+(redeemForLoanCredit, redeemForInternetCredit, redeemForElectricityCredit, redeemCertCredit,
+redeemForCellCredit)—are recorded on Base Sepolia via PointsClaimed and PointsRedeemed events.
+Local account credentials, lesson progress, and simulated budget records remain private and gas-free
+in IndexedDB.
+- Post-Reload Verification: Refreshing the browser (Command + Shift + R or F5) or reopening the tab
+preserves player profile state, lesson/quiz progress, certificates, and point balances in IndexedDB
+(verifiable in Browser DevTools -> Application -> IndexedDB -> ThrivePrincessWorldDB), while
+on-chain reward transactions remain verifiable on Base Sepolia SepoliaScan.
+
+3. Changes from P1 original Proposal & Points Redemption
+- Backend & Database Change: Replaced Node.js/Express and SQLite tables with client-side Dexie.js
+(IndexedDB) + Base Sepolia smart contract integration per Dr. Jahani's approval.
+- Points & Credit Conversion Reconciliation: Earlier P1 proposal drafts modeled  loan
+credits at $1.00 per 200 points (100 points = $0.50). In the current Web application, Dexie.js
+awards 10 points per completed lesson and 20 bonus points per passed module quiz. The deployed
+ThrivePathRewardsCOP5818 contract enforces a minimum 100-point burn (pointsToBurn >= 100) with
+integer division creditUnits = pointsToBurn / 10 (100 points = 10 credit units) across loan,
+internet, electricity, certificate, and cell credit categories (all dollar and credit values are
+fictional data for class demonstration ).
+
+
+4. Testing Evidence & Labeled Screenshots
+- T1 (Registration & Local Profile Setup): Open Player Registration & Partner Setup
+(WelcomeScreen.jsx) with fictional profile and partner fields -> Expected: Validates required
+fields and saves local profile & preferences to IndexedDB -> Actual: Registration form renders
+with required fields (*) and partner inputs stored locally -> Pass
+
+- T2 (Learning World & 50/30/20 Calculation): Open ThrivePath World Map & World 1 Budget Castle
+Phase 1 ($3,000/month 50/30/20 Savings & Debt Paydown challenge) -> Expected: Displays World 1
+lesson/challenge ($600 / 20% for 50/30/20 savings & debt paydown) and 10 PTS reward -> Actual:
+World Map and Budget Castle Phase 1 render with challenge options and Complete Phase & Claim 10 Pts
+-> Pass
+
+- T3 (Quiz Completion & Certificate Issuance): Complete World 1 quiz (100% score) as @tiacarebear
+-> Expected: Awards +20 EDU bonus points, issues certificate, and marks World 1 conquered (1 / 4
+Worlds Conquered) -> Actual: Shows +20 EDU bonus points, Certificate of Financial Mastery (Score:
+100%, Seal: TP-BUDGET-359079), and 1 / 4 Worlds Conquered -> Pass
+
+- T4 (Reload Persistence & Points Balance): Refresh browser / inspect updated dashboard state ->
+Expected: Persisted points (80 pts) and selected avatar remain visible after reload -> Actual:
+Dashboard displays Total EDU Points: 80 pts and active Princess Peach avatar -> Pass (Figure 4:
+RenderedImage.jpg).

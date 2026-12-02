@@ -1,7 +1,7 @@
 {
   "name": "frontend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Thrive Princess World local-first Web3 financial literacy frontend",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -10,13 +10,12 @@
     "preview": "vite preview"
   },
   "keywords": [],
-  "author": "",
+  "author": "Aline Silva",
   "license": "ISC",
   "type": "module",
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
     "@vitejs/plugin-react": "^6.3.0",
-    "boostrap": "^2.0.0",
     "bootstrap": "^5.3.9",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
